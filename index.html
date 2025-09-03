@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Harvest - Agriculture Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply bg-gray-50 text-gray-800;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #16a34a 0%, #34d399 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .anim-dot {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: pulse 4s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        .anim-dot:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; width: 30px; height: 30px; }
+        .anim-dot:nth-child(2) { top: 50%; left: 80%; animation-delay: 1s; width: 40px; height: 40px; }
+        .anim-dot:nth-child(3) { top: 80%; left: 40%; animation-delay: 2s; width: 50px; height: 50px; }
+        .anim-dot:nth-child(4) { top: 30%; left: 60%; animation-delay: 3s; width: 35px; height: 35px; }
+        .anim-dot:nth-child(5) { top: 70%; left: 15%; animation-delay: 4s; width: 45px; height: 45px; }
+
+        @keyframes pulse {
+            0% { transform: scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9ca3af;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+
+        /* Custom animation for cards */
+        .card-anim:hover {
+            transform: translateY(-8px);
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-green-700">Green Harvest</a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#home" class="text-gray-600 hover:text-green-600 transition-colors">Home</a>
+                <a href="#about" class="text-gray-600 hover:text-green-600 transition-colors">About</a>
+                <a href="#service" class="text-gray-600 hover:text-green-600 transition-colors">Service</a>
+                <a href="#store" class="text-gray-600 hover:text-green-600 transition-colors">Store</a>
+                <a href="#gallery" class="text-gray-600 hover:text-green-600 transition-colors">Gallery</a>
+                <a href="#contact" class="text-gray-600 hover:text-green-600 transition-colors">Contact</a>
+                <a href="https://wa.link/rz6lbg" class="bg-green-600 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-green-700 transition-colors transform hover:scale-105">Let's Talk</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <div class="flex items-center md:hidden">
+                <a href="https://wa.link/rz6lbg" class="bg-green-600 text-white text-sm font-semibold py-2 px-4 rounded-full shadow-md hover:bg-green-700 transition-colors transform hover:scale-105 mr-4">Let's Talk</a>
+                <button id="mobile-menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-md">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100 transition-colors">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100 transition-colors">About</a>
+                <a href="#service" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100 transition-colors">Service</a>
+                <a href="#store" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100 transition-colors">Store</a>
+                <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100 transition-colors">Gallery</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100 transition-colors">Contact</a>
+                
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section (6 sections) -->
+        <section id="home">
+            <!-- Section 1 (Hero) -->
+            <div class="hero-bg text-white py-20 md:py-32 relative">
+                <div class="anim-dot"></div><div class="anim-dot"></div><div class="anim-dot"></div><div class="anim-dot"></div><div class="anim-dot"></div>
+                <div class="container mx-auto text-center px-4 relative z-10">
+                    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4">Sustainable Agriculture for a Greener Future</h1>
+                    <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8 text-green-100">
+                        Pioneering modern farming techniques to bring you fresh, healthy produce while preserving our planet.
+                    </p>
+                    <a href="#about" class="bg-white text-green-700 font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transform transition-transform hover:scale-105 inline-block">
+                        Learn Our Story
+                    </a>
+                </div>
+            </div>
+
+            <!-- Section 2 (Mission & Vision) -->
+            <div class="py-16 bg-white">
+                <div class="container mx-auto px-4 text-center max-w-3xl">
+                    <h2 class="text-3xl font-bold mb-4">Our Mission</h2>
+                    <p class="text-gray-600 mb-4">At Green Harvest, we believe in the power of responsible farming. Our mission is to cultivate nutritious food and a thriving ecosystem by combining time-tested knowledge with innovative agricultural technology.</p>
+                </div>
+            </div>
+
+            <!-- Section 3 (Key Areas) -->
+            <div class="py-16 bg-gray-50">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-3xl font-bold mb-8">Our Focus Areas</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <h3 class="text-xl font-bold mb-2 text-green-600">Organic Farming</h3>
+                            <p class="text-gray-600">Growing produce without synthetic pesticides or fertilizers, ensuring pure and natural food.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <h3 class="text-xl font-bold mb-2 text-green-600">Advanced Irrigation</h3>
+                            <p class="text-gray-600">Using smart systems to conserve water while providing optimal hydration for every plant.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <h3 class="text-xl font-bold mb-2 text-green-600">Soil Health</h3>
+                            <p class="text-gray-600">Implementing crop rotation and regenerative practices to enrich the soil and improve yields.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4 (Testimonials) -->
+            <div class="py-16 bg-white">
+                <div class="container mx-auto px-4 text-center max-w-3xl">
+                    <h2 class="text-3xl font-bold mb-8">What Our Customers Say</h2>
+                    <blockquote class="italic text-gray-700">"The quality and freshness of the produce from Green Harvest are unmatched. We love knowing where our food comes from!" - Sarah M.</blockquote>
+                </div>
+            </div>
+
+            <!-- Section 5 (Facts & Figures) -->
+            <div class="py-16 bg-gray-50">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-3xl font-bold mb-8">By the Numbers</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                        <div>
+                            <p class="text-4xl font-bold text-green-600">500+</p>
+                            <p class="text-gray-600">Acres Farmed</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-green-600">12k+</p>
+                            <p class="text-gray-600">Tons Harvested</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-green-600">100%</p>
+                            <p class="text-gray-600">Organic</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-green-600">24/7</p>
+                            <p class="text-gray-600">Support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6 (Call to Action) -->
+            <div class="py-16 bg-green-700 text-white text-center">
+                <h2 class="text-3xl font-bold mb-4">Ready to Taste the Difference?</h2>
+                <a href="#store" class="bg-white text-green-700 font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transform transition-transform hover:scale-105 inline-block">
+                    Shop Now
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section (3 sections) -->
+        <section id="about" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">About Us</h2>
+
+                <!-- Section 1 (Our Story) -->
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-16">
+                    <div class="md:w-1/2">
+                        <img src="https://placehold.co/800x600/10B981/ffffff?text=Our+Story" alt="Our story at Green Harvest" class="w-full h-auto rounded-xl shadow-lg">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4">Our Story: From a Small Farm to a Sustainable Movement</h3>
+                        <p class="text-gray-600">Green Harvest began with a single vision: to create a farming model that is both profitable and environmentally friendly. We started as a small family farm, driven by a passion for healthy food and a respect for the land. Over the years, we've grown, but our core principles remain the same. We are committed to a future where agriculture nourishes both people and the planet.</p>
+                    </div>
+                </div>
+
+                <!-- Section 2 (Our Team) -->
+                <div class="text-center mb-16">
+                    <h3 class="text-2xl font-bold mb-8">Meet Our Team</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <img src="https://placehold.co/200x200/4B5563/ffffff?text=John+Doe" alt="Team member John Doe" class="w-24 h-24 mx-auto rounded-full mb-4 object-cover">
+                            <h4 class="text-xl font-bold">John Doe</h4>
+                            <p class="text-green-600">Head Farmer</p>
+                            <p class="text-gray-600 text-sm mt-2">Specializes in organic crop management and soil health.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <img src="https://placehold.co/200x200/4B5563/ffffff?text=Jane+Doe" alt="Team member Jane Doe" class="w-24 h-24 mx-auto rounded-full mb-4 object-cover">
+                            <h4 class="text-xl font-bold">Jane Doe</h4>
+                            <p class="text-green-600">Logistics Manager</p>
+                            <p class="text-gray-600 text-sm mt-2">Ensures our produce reaches you fresh and on time.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <img src="https://placehold.co/200x200/4B5563/ffffff?text=Sam+Smith" alt="Team member Sam Smith" class="w-24 h-24 mx-auto rounded-full mb-4 object-cover">
+                            <h4 class="text-xl font-bold">Sam Smith</h4>
+                            <p class="text-green-600">Head Agronomist</p>
+                            <p class="text-gray-600 text-sm mt-2">Expert in crop science and sustainable technology.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 (Our Values) -->
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold mb-8">Our Core Values</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <p class="text-2xl font-bold text-green-600 mb-2">Sustainability</p>
+                            <p class="text-gray-600">Protecting the environment is at the heart of everything we do.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <p class="text-2xl font-bold text-green-600 mb-2">Quality</p>
+                            <p class="text-gray-600">We are dedicated to providing the highest quality produce.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <p class="text-2xl font-bold text-green-600 mb-2">Community</p>
+                            <p class="text-gray-600">Building strong, healthy communities through food and education.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                            <p class="text-2xl font-bold text-green-600 mb-2">Innovation</p>
+                            <p class="text-gray-600">Continuously improving our methods for a better future.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Section (2 sections) -->
+        <section id="service" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Our Services</h2>
+                
+                <!-- Section 1 (Service Offerings) -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold text-center mb-8">Comprehensive Farm Management</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 p-6 rounded-xl shadow-lg border card-anim">
+                            <h4 class="text-xl font-bold mb-2 text-green-700">Crop Health and Monitoring</h4>
+                            <p class="text-gray-600">Utilizing drones and sensors to monitor crop health, pest infestations, and soil nutrients in real-time, providing actionable insights to maximize your yield and reduce waste.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-xl shadow-lg border card-anim">
+                            <h4 class="text-xl font-bold mb-2 text-green-700">Irrigation and Water Management</h4>
+                            <p class="text-gray-600">Designing and implementing smart irrigation systems that optimize water usage based on weather data and plant needs, leading to significant water savings and healthier crops.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-xl shadow-lg border card-anim">
+                            <h4 class="text-xl font-bold mb-2 text-green-700">Soil Analysis and Enrichment</h4>
+                            <p class="text-gray-600">Conducting in-depth soil analysis to develop customized fertilization plans and implement regenerative agricultural practices that improve soil structure and long-term fertility.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-xl shadow-lg border card-anim">
+                            <h4 class="text-xl font-bold mb-2 text-green-700">Harvesting and Logistics</h4>
+                            <p class="text-gray-600">Providing end-to-end support for harvesting, processing, and distribution, ensuring your produce gets from the field to the market efficiently and in peak condition.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 (Process) -->
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold mb-8">Our Process</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-6 rounded-xl">
+                            <div class="flex items-center justify-center w-12 h-12 mx-auto mb-4 bg-green-500 text-white rounded-full font-bold">1</div>
+                            <h4 class="text-xl font-bold mb-2">Consultation</h4>
+                            <p class="text-gray-600">We start with a detailed assessment of your farm and goals.</p>
+                        </div>
+                        <div class="p-6 rounded-xl">
+                            <div class="flex items-center justify-center w-12 h-12 mx-auto mb-4 bg-green-500 text-white rounded-full font-bold">2</div>
+                            <h4 class="text-xl font-bold mb-2">Planning & Implementation</h4>
+                            <p class="text-gray-600">We develop a custom plan and implement the best practices for your land.</p>
+                        </div>
+                        <div class="p-6 rounded-xl">
+                            <div class="flex items-center justify-center w-12 h-12 mx-auto mb-4 bg-green-500 text-white rounded-full font-bold">3</div>
+                            <h4 class="text-xl font-bold mb-2">Ongoing Support</h4>
+                            <p class="text-gray-600">We provide continuous monitoring and support to ensure success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Section -->
+        <section id="store" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Store</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8">
+                    Browse our selection of fresh, organic produce and high-quality farming supplies.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Example Product Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                        <img src="https://placehold.co/400x300/16a34a/ffffff?text=Organic+Tomatoes" alt="Organic Tomatoes" class="w-full h-48 object-cover rounded-md mb-4">
+                        <h3 class="text-xl font-bold mb-2">Organic Tomatoes</h3>
+                        <p class="text-green-600 font-semibold mb-2">$3.50 / lb</p>
+                        <p class="text-gray-600 text-sm">Freshly picked from our fields.</p>
+                        <button class="mt-4 w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors">Add to Cart</button>
+                    </div>
+                    <!-- More cards would go here -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                        <img src="https://placehold.co/400x300/16a34a/ffffff?text=Leafy+Greens" alt="Leafy Greens" class="w-full h-48 object-cover rounded-md mb-4">
+                        <h3 class="text-xl font-bold mb-2">Leafy Greens</h3>
+                        <p class="text-green-600 font-semibold mb-2">$2.00 / bunch</p>
+                        <p class="text-gray-600 text-sm">A nutrient-rich selection of our best greens.</p>
+                        <button class="mt-4 w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors">Add to Cart</button>
+                    </div>
+                     <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                        <img src="https://placehold.co/400x300/16a34a/ffffff?text=Honey" alt="Local Honey" class="w-full h-48 object-cover rounded-md mb-4">
+                        <h3 class="text-xl font-bold mb-2">Local Honey</h3>
+                        <p class="text-green-600 font-semibold mb-2">$12.00 / jar</p>
+                        <p class="text-gray-600 text-sm">Harvested from our farm's bees.</p>
+                        <button class="mt-4 w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors">Add to Cart</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border card-anim">
+                        <img src="https://placehold.co/400x300/16a34a/ffffff?text=Farm+Eggs" alt="Farm Fresh Eggs" class="w-full h-48 object-cover rounded-md mb-4">
+                        <h3 class="text-xl font-bold mb-2">Farm Fresh Eggs</h3>
+                        <p class="text-green-600 font-semibold mb-2">$5.00 / dozen</p>
+                        <p class="text-gray-600 text-sm">Free-range and full of flavor.</p>
+                        <button class="mt-4 w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition-colors">Add to Cart</button>
+                    </div>
+                </div>
+                <a href="#contact" class="mt-12 inline-block bg-green-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-green-700 transform transition-transform hover:scale-105">
+                    Order a Custom Box
+                </a>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Our Gallery</h2>
+                <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-12">
+                    See our team in action, dedicated to bringing you the best from the earth.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- 15 image cards -->
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Planting+Seeds" alt="A person planting seeds" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Harvesting+Crops" alt="A farmer harvesting crops" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Inspecting+Produce" alt="A person inspecting fresh produce" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Working+in+a+Field" alt="Agricultural workers in a field" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Tractor+at+Work" alt="A tractor working in the field" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Caring+for+Plants" alt="A person caring for young plants" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Irrigation+System" alt="An irrigation system in action" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Soil+Preparation" alt="Preparing soil for planting" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Gathering+Produce" alt="Gathering fresh produce into baskets" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Field+at+Sunrise" alt="A farming field at sunrise" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Team+Planning" alt="Farmers planning their day" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Pest+Control" alt="A farmer checking for pests" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Watering+Crops" alt="A farmer watering crops" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Healthy+Crops" alt="A close up of healthy crops" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded-xl shadow-sm card-anim">
+                        <img src="https://placehold.co/400x300/22c55e/ffffff?text=Farm+Machinery" alt="Modern farm machinery" class="w-full h-48 object-cover rounded-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Contact Us</h2>
+                <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-12">
+                    Have questions about our produce or services? Get in touch with us!
+                </p>
+                <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="name" name="name" required class="mt-1 block w-full px-4 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring focus:ring-green-200 focus:ring-opacity-50">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring focus:ring-green-200 focus:ring-opacity-50">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="mt-1 block w-full px-4 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm focus:border-green-500 focus:ring focus:ring-green-200 focus:ring-opacity-50"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white font-semibold py-3 px-6 rounded-md shadow-lg hover:bg-green-700 transition-colors">Send Message</button>
+                    </form>
+                    <div id="form-message" class="mt-4 hidden text-center text-sm font-medium py-3 rounded-md"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 Green Harvest. All Rights Reserved.</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.417 2.865 8.125 6.83 9.488.5.092.682-.217.682-.483 0-.237-.008-.867-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.068-.607.068-.607 1.004.072 1.531 1.032 1.531 1.032.892 1.529 2.341 1.088 2.91.832.09-.64.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.942 0-1.092.39-1.983 1.03-2.675-.104-.252-.447-1.264.098-2.636 0 0 .84-.268 2.75 1.022A9.53 9.53 0 0112 6.018c.85.004 1.7.11 2.504.329 1.902-1.29 2.747-1.022 2.747-1.022.546 1.372.202 2.384.096 2.636.64.692 1.029 1.583 1.029 2.675 0 3.84-2.339 4.686-4.568 4.935.359.308.678.914.678 1.846 0 1.334-.012 2.41-.012 2.73 0 .267.18.59.688.484C19.13 20.146 22 16.438 22 12.017 22 6.484 17.523 2 12 2z"></path>
+                    </svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22.46 6c-.85.37-1.77.62-2.73.74.96-.58 1.7-1.5 2.04-2.58-.9.53-1.9.92-2.96 1.13-1.85-1.98-4.73-.83-5.59 1.06-1.11 2.45-.19 5.37 2.27 6.46-1.72-.05-3.35-.91-4.44-2.38-.49.85-.79 1.82-.79 2.87 0 2.92 1.7 5.48 4.14 6.6-1.09.3-2.25.37-3.44.13.58 1.83 2.29 3.16 4.3 3.2-1.72 1.35-3.89 2.15-6.19 2.15-1.09 0-2.16-.06-3.19-.19 2.22 1.42 4.88 2.26 7.74 2.26 9.28 0 14.34-7.7 14.34-14.34 0-.22-.01-.43-.01-.64.98-.71 1.83-1.6 2.51-2.61z"></path>
+                    </svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.772 1.684 4.976 4.976.058 1.265.07 1.645.07 4.85s-.012 3.584-.07 4.85c-.204 3.292-1.724 4.828-4.976 4.976-1.265.058-1.645.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.772-1.684-4.976-4.976-.058-1.265-.07-1.645-.07-4.85s.012-3.584.07-4.85c.204-3.292 1.724-4.828 4.976-4.976 1.265-.058 1.645-.07 4.85-.07zm0-2.163c-3.368 0-3.791.014-5.132.072C3.114 0.355 1.54 1.942 1.405 4.978c-.058 1.341-.072 1.764-.072 5.132s.014 3.791.072 5.132c.135 3.036 1.722 4.621 4.838 4.778 1.341.058 1.764.072 5.132.072s3.791-.014 5.132-.072c3.115-.157 4.69-1.742 4.838-4.778.058-1.341.072-1.764.072-5.132s-.014-3.791-.072-5.132c-.135-3.036-1.722-4.621-4.838-4.778-1.341-.058-1.764-.072-5.132-.072zm0 4.545c-3.13 0-5.67 2.54-5.67 5.67s2.54 5.67 5.67 5.67 5.67-2.54 5.67-5.67-2.54-5.67-5.67-5.67zm0 9.28c-2.09 0-3.785-1.695-3.785-3.785s1.695-3.785 3.785-3.785 3.785 1.695 3.785 3.785-1.695 3.785-3.785 3.785zm6.495-9.81c0 1.095-.89 1.985-1.985 1.985s-1.985-.89-1.985-1.985.89-1.985 1.985-1.985 1.985.89 1.985 1.985z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Form Submission Message Box (alternative to alert) -->
+    <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-lg shadow-xl text-center max-w-sm w-full">
+            <h3 class="text-xl font-bold mb-4">Success!</h3>
+            <p class="text-gray-700 mb-6">Your message has been sent. We'll get back to you shortly.</p>
+            <button id="close-modal-btn" class="bg-green-600 text-white font-semibold py-2 px-6 rounded-md hover:bg-green-700 transition-colors">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Hide mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Contact form submission logic
+        const contactForm = document.getElementById('contact-form');
+        const messageModal = document.getElementById('message-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            console.log('Form submitted:', {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            });
+
+            // Show the success modal
+            messageModal.classList.remove('hidden');
+            messageModal.classList.add('flex');
+            
+            // Reset the form
+            contactForm.reset();
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            messageModal.classList.add('hidden');
+            messageModal.classList.remove('flex');
+        });
+    </script>
+</body>
+</html>
